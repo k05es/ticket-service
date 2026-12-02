@@ -55,12 +55,14 @@ public class AdminUser extends User {
     }
 
     public Set<Permission> getPermissions() { return permissions; }
+/** Устанавливает значение свойства в операции setPermissions. */
     public void setPermissions(Set<Permission> permissions) {
         this.permissions = permissions != null ? permissions : new HashSet<>();
     }
     public Department getDepartment() { return department; }
     public void setDepartment(Department department) { this.department = department; }
     public Set<Long> getResponsibleForSpecialists() { return responsibleForSpecialists; }
+/** Устанавливает значение свойства в операции setResponsibleForSpecialists. */
     public void setResponsibleForSpecialists(Set<Long> values) {
         this.responsibleForSpecialists = values != null ? values : new HashSet<>();
     }
@@ -68,12 +70,14 @@ public class AdminUser extends User {
     public void addPermission(Permission permission) { if (permission != null) permissions.add(permission); }
     public void removePermission(Permission permission) { permissions.remove(permission); }
     public boolean hasPermission(Permission permission) { return permissions.contains(permission); }
+/** Добавляет связанный объект в операции addResponsibleSpecialist. */
     public void addResponsibleSpecialist(Long specialistId) {
         if (specialistId != null) responsibleForSpecialists.add(specialistId);
     }
     public void removeResponsibleSpecialist(Long specialistId) { responsibleForSpecialists.remove(specialistId); }
     public boolean isResponsibleFor(Long specialistId) { return responsibleForSpecialists.contains(specialistId); }
 
+/** Возвращает значение поля или выполняет поиск данных для операции getDisplayName. */
     @Override
     public String getDisplayName() {
         String fullName = getFullName();

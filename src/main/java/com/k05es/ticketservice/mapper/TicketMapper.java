@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class TicketMapper {
 
+/** Выполняет функциональность операции toResponse. */
     public TicketResponse toResponse(Ticket ticket) {
         return new TicketResponse(ticket.getId(), ticket.getTitle(), ticket.getDescription(),
                 ticket.getStatus(), ticket.getCustomer().getId(), ticket.getCustomer().getUsername(),

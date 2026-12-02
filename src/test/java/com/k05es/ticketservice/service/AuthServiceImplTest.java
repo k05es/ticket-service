@@ -9,7 +9,6 @@ import com.k05es.ticketservice.model.User;
 import com.k05es.ticketservice.model.UserRole;
 import com.k05es.ticketservice.model.UserStatus;
 import com.k05es.ticketservice.repository.UserRepository;
-import com.k05es.ticketservice.security.JwtService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,22 +35,17 @@ class AuthServiceImplTest {
     @Mock
     private PasswordEncoder passwordEncoder;
 
-    @Mock
-    private JwtService jwtService;
-
     @InjectMocks
     private AuthServiceImpl authService;
 
     @Test
-    @DisplayName("Регистрация создаёт клиента (CUSTOMER) и возвращает JWT-токен")
-    void registerCreatesCustomerAndReturnsToken() {
+    @DisplayName("Регистрация создаёт клиента (CUSTOMER)")
+    void registerCreatesCustomer() {
         when(userService.registerUser(any(User.class))).thenAnswer(invocation -> {
             CustomerUser created = invocation.getArgument(0);
             created.setId(15L);
             return created;
         });
-        when(jwtService.generateToken(any(User.class))).thenReturn("jwt-token");
-        when(jwtService.getExpiresInSeconds()).thenReturn(7200L);
 
         RegisterRequest request = new RegisterRequest(
                 "ivan", "ivan@test.ru", "secret123", "+79001234567",
@@ -62,24 +56,21 @@ class AuthServiceImplTest {
         assertEquals(15L, response.id());
         assertEquals("ivan", response.username());
         assertEquals(UserRole.CUSTOMER, response.role());
-        assertEquals("jwt-token", response.token());
     }
 
     @Test
-    @DisplayName("Успешный вход возвращает JWT-токен")
-    void loginReturnsTokenWhenCredentialsValid() {
+    @DisplayName("Успешный вход проверяет логин и пароль")
+    void loginReturnsProfileWhenCredentialsValid() {
         CustomerUser customer = new CustomerUser(
                 1L, "ivan", "ivan@test.ru", "$2a$hash", UserStatus.ACTIVE,
                 "Иванов", "Иван", null, "+79001234567", null, null, null, 0
         );
         when(userRepository.findByUsernameIgnoreCase("ivan")).thenReturn(customer);
         when(passwordEncoder.matches("secret123", "$2a$hash")).thenReturn(true);
-        when(jwtService.generateToken(customer)).thenReturn("valid-jwt");
-        when(jwtService.getExpiresInSeconds()).thenReturn(7200L);
 
         AuthResponse response = authService.login(new LoginRequest("ivan", "secret123"));
 
-        assertEquals("valid-jwt", response.token());
+        assertEquals("ivan", response.username());
         assertEquals(UserRole.CUSTOMER, response.role());
     }
 
@@ -98,7 +89,7 @@ class AuthServiceImplTest {
     }
 
     @Test
-    @DisplayName("Заблокированный пользователь не может войти (UnauthorizedActionException)")
+    @DisplayName("Заблокированный пользователь не может войти")
     void loginRejectsBlockedUser() {
         CustomerUser blocked = new CustomerUser(
                 1L, "ivan", "ivan@test.ru", "$2a$hash", UserStatus.BLOCKED,

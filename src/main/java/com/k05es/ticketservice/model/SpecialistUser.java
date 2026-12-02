@@ -60,11 +60,13 @@ public class SpecialistUser extends User {
     public Department getDepartment() { return department; }
     public void setDepartment(Department value) { this.department = value; }
 
+/** Выполняет функциональность операции incrementActiveTicketCount. */
     public void incrementActiveTicketCount() {
         if (canTakeMoreTickets()) this.activeTicketCount++;
     }
     public void decrementActiveTicketCount() { if (activeTicketCount > 0) activeTicketCount--; }
     public boolean canTakeMoreTickets() { return available && isActive(); }
+/** Выполняет функциональность операции registerCompletedTicket. */
     public void registerCompletedTicket(double rating) {
         if (!Double.isFinite(rating) || rating < 0.0 || rating > 5.0) throw new InvalidDomainValueException("Оценка должна быть от 0.0 до 5.0");
         double total = averageRating * completedTicketCount;
@@ -74,6 +76,7 @@ public class SpecialistUser extends User {
     }
     public void resetCompletedTodayCount() { completedTodayCount = 0; }
 
+/** Возвращает значение поля или выполняет поиск данных для операции getDisplayName. */
     @Override
     public String getDisplayName() {
         String fullName = getFullName();

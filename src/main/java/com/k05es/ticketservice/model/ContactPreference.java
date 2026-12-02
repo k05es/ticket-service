@@ -19,6 +19,7 @@ public enum ContactPreference {
         this.displayName = displayName;
     }
 
+/** Возвращает значение поля или выполняет поиск данных для операции getDisplayName. */
     public String getDisplayName() {
         return displayName;
     }

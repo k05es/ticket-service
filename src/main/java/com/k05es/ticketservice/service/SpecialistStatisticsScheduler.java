@@ -15,10 +15,12 @@ public class SpecialistStatisticsScheduler {
 
     private final UserRepository userRepository;
 
+/** Инициализирует объект класса SpecialistStatisticsScheduler необходимыми зависимостями или данными. */
     public SpecialistStatisticsScheduler(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
+/** Выполняет функциональность операции resetDailyCounters. */
     @Scheduled(cron = "0 0 0 * * *", zone = "${app.statistics.time-zone:UTC}")
     @Transactional
     public void resetDailyCounters() {

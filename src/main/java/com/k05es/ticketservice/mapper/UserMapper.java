@@ -17,6 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class UserMapper {
 
+/** Выполняет функциональность операции toEntity. */
     public User toEntity(CreateUserRequest request) {
         if (request.getRole() == UserRole.CUSTOMER
                 && (request.getPhone() == null || request.getPhone().isBlank())) {
@@ -41,6 +42,7 @@ public class UserMapper {
         }
     }
 
+/** Выполняет функциональность операции toResponse. */
     public UserResponse toResponse(User user) {
         String phone = null;
         String companyName = null;

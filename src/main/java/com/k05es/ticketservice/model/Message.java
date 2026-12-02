@@ -61,6 +61,7 @@ public class Message {
     public Ticket getTicket() { return ticket; }
     public void setTicket(Ticket ticket) { this.ticket = ticket; }
 
+/** Формирует строковое представление объекта для журналирования и отладки. */
     @Override
     public String toString() {
         return "Message{" + "id=" + id + ", text='" + text + "'" +

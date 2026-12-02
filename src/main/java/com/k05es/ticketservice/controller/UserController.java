@@ -37,12 +37,15 @@ public class UserController {
     private final UserService userService;
     private final UserMapper userMapper;
 
+/** Инициализирует объект класса UserController необходимыми зависимостями или данными. */
     public UserController(UserService userService, UserMapper userMapper) {
         this.userService = userService;
         this.userMapper = userMapper;
     }
 
+/** Создает новый ресурс и сохраняет результат операции createUser. */
     @PostMapping
+    /** Возвращает HTTP 403 в формате ApiError, если роль пользователя не допускает выполнение операции. */
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Создать пользователя (только ADMIN)")
     public ResponseEntity<UserResponse> createUser(@Valid @RequestBody CreateUserRequest request) {
@@ -55,6 +58,7 @@ public class UserController {
     }
 
     @GetMapping
+    /** Возвращает HTTP 403 в формате ApiError, если роль пользователя не допускает выполнение операции. */
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Получить список пользователей с фильтрацией (только ADMIN)")
     public List<UserResponse> getUsers(@RequestParam(required = false) UserRole role,
@@ -69,20 +73,25 @@ public class UserController {
         return responses;
     }
 
+/** Возвращает значение поля или выполняет поиск данных для операции getUser. */
     @GetMapping("/{id}")
     @Operation(summary = "Получить пользователя по ID (аутентифицированные пользователи)")
     public UserResponse getUser(@PathVariable Long id) {
         return userMapper.toResponse(userService.findUserById(id));
     }
 
+/** Обновляет существующий ресурс в операции updateUser. */
     @PutMapping("/{id}")
+    /** Возвращает HTTP 403 в формате ApiError, если роль пользователя не допускает выполнение операции. */
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Обновить профиль пользователя (только ADMIN)")
     public UserResponse updateUser(@PathVariable Long id, @Valid @RequestBody UpdateUserRequest request) {
         return userMapper.toResponse(userService.updateUser(id, request));
     }
 
+/** Удаляет ресурс или связь в операции deleteUser. */
     @DeleteMapping("/{id}")
+    /** Возвращает HTTP 403 в формате ApiError, если роль пользователя не допускает выполнение операции. */
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Удалить пользователя по ID (только ADMIN)")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {

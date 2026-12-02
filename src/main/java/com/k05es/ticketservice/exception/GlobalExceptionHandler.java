@@ -121,6 +121,7 @@ public class GlobalExceptionHandler {
                 List.of(), request);
     }
 
+    /** Возвращает HTTP 403 в формате ApiError, если роль пользователя не допускает выполнение операции. */
     @ExceptionHandler(UnauthorizedActionException.class)
     public ResponseEntity<ApiError> handleUnauthorizedAction(UnauthorizedActionException exception,
                                                              HttpServletRequest request) {

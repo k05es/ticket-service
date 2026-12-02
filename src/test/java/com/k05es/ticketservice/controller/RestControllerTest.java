@@ -7,7 +7,6 @@ import com.k05es.ticketservice.exception.UserNotFoundException;
 import com.k05es.ticketservice.mapper.TicketMapper;
 import com.k05es.ticketservice.mapper.UserMapper;
 import com.k05es.ticketservice.model.TicketStatus;
-import com.k05es.ticketservice.security.JwtService;
 import com.k05es.ticketservice.security.RestAccessDeniedHandler;
 import com.k05es.ticketservice.security.RestAuthenticationEntryPoint;
 import com.k05es.ticketservice.service.TicketService;
@@ -59,13 +58,10 @@ class RestControllerTest {
     private UserMapper userMapper;
 
     @MockitoBean
-    private JwtService jwtService;
-
-    @MockitoBean
     private UserDetailsService userDetailsService;
 
     @Test
-    @DisplayName("Запрос без токена возвращает HTTP 401 и формат ApiError")
+    @DisplayName("Запрос без учетных данных возвращает HTTP 401 и формат ApiError")
     void unauthenticatedRequestReturnsUnauthorized() throws Exception {
         mockMvc.perform(get("/api/tickets"))
                 .andExpect(status().isUnauthorized())

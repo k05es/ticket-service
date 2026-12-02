@@ -9,7 +9,6 @@ import com.k05es.ticketservice.model.CustomerUser;
 import com.k05es.ticketservice.model.User;
 import com.k05es.ticketservice.model.UserStatus;
 import com.k05es.ticketservice.repository.UserRepository;
-import com.k05es.ticketservice.security.JwtService;
 import java.util.Locale;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -17,7 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Реализация аутентификации и регистрации клиентов с выдачей JWT-токена. */
+/** Реализация аутентификации по логину и паролю и регистрации клиентов. */
 @Slf4j
 @Service
 @Transactional(readOnly = true)
@@ -26,18 +25,16 @@ public class AuthServiceImpl implements AuthService {
     private final UserService userService;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final JwtService jwtService;
 
     public AuthServiceImpl(UserService userService,
                            UserRepository userRepository,
-                           PasswordEncoder passwordEncoder,
-                           JwtService jwtService) {
+                           PasswordEncoder passwordEncoder) {
         this.userService = userService;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
     }
 
+/** Регистрирует нового пользователя и возвращает данные созданной учетной записи. */
     @Override
     @Transactional
     public AuthResponse register(RegisterRequest request) {
@@ -60,11 +57,11 @@ public class AuthServiceImpl implements AuthService {
                 0
         );
         User created = userService.registerUser(customer);
-        String token = jwtService.generateToken(created);
         log.info("Зарегистрирован новый клиент '{}' (id={})", created.getUsername(), created.getId());
-        return AuthResponse.of(created, token, jwtService.getExpiresInSeconds());
+        return AuthResponse.of(created);
     }
 
+/** Проверяет логин и пароль и возвращает данные аутентифицированного пользователя. */
     @Override
     public AuthResponse login(LoginRequest request) {
         if (request == null || request.getUsername() == null || request.getUsername().isBlank()
@@ -87,8 +84,7 @@ public class AuthServiceImpl implements AuthService {
             throw new BadCredentialsException("Неверный логин или пароль.");
         }
 
-        String token = jwtService.generateToken(user);
         log.info("Успешный вход пользователя '{}' (роль: {})", user.getUsername(), user.getRole());
-        return AuthResponse.of(user, token, jwtService.getExpiresInSeconds());
+        return AuthResponse.of(user);
     }
 }

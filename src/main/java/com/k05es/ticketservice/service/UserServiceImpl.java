@@ -32,11 +32,13 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
+/** Инициализирует объект класса UserServiceImpl необходимыми зависимостями или данными. */
     public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
+/** Выполняет функциональность операции registerUser. */
     @Override
     public User registerUser(User user) {
         if (user == null) {
@@ -73,6 +75,7 @@ public class UserServiceImpl implements UserService {
         return saved;
     }
 
+/** Выполняет поиск или выборку данных в операции findUserById. */
     @Override
     @Transactional(readOnly = true)
     public User findUserById(Long id) {
@@ -85,6 +88,7 @@ public class UserServiceImpl implements UserService {
         return target;
     }
 
+/** Выполняет поиск или выборку данных в операции findUserByUsername. */
     @Override
     @Transactional(readOnly = true)
     public User findUserByUsername(String username) {
@@ -94,6 +98,7 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByUsernameIgnoreCase(username.trim());
     }
 
+/** Выполняет поиск или выборку данных в операции findUserByEmail. */
     @Override
     @Transactional(readOnly = true)
     public User findUserByEmail(String email) {
@@ -103,6 +108,7 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByEmailIgnoreCase(email.trim());
     }
 
+/** Выполняет поиск или выборку данных в операции findUsersByRole. */
     @Override
     @Transactional(readOnly = true)
     public List<User> findUsersByRole(UserRole role) {
@@ -112,18 +118,21 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByRole(role);
     }
 
+/** Выполняет поиск или выборку данных в операции searchUsers. */
     @Override
     @Transactional(readOnly = true)
     public List<User> searchUsers(UserRole role, UserStatus status, String username, String email) {
         return userRepository.searchUsers(role, status, normalize(username), normalize(email));
     }
 
+/** Возвращает значение поля или выполняет поиск данных для операции getAllUsers. */
     @Override
     @Transactional(readOnly = true)
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
+/** Обновляет существующий ресурс в операции updateUser. */
     @Override
     public User updateUser(Long id, UpdateUserRequest request) {
         if (request == null) {
@@ -204,6 +213,7 @@ public class UserServiceImpl implements UserService {
         return saved;
     }
 
+/** Удаляет ресурс или связь в операции deleteUser. */
     @Override
     public boolean deleteUser(Long id) {
         if (id == null || !userRepository.existsById(id)) {

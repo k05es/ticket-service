@@ -15,10 +15,12 @@ public class TicketUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepository;
 
+/** Инициализирует объект класса TicketUserDetailsService необходимыми зависимостями или данными. */
     public TicketUserDetailsService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
+/** Выполняет функциональность операции loadUserByUsername. */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         String normalized = username == null ? "" : username.trim();

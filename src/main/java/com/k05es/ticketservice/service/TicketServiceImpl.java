@@ -36,11 +36,13 @@ public class TicketServiceImpl implements TicketService {
     private final TicketRepository ticketRepository;
     private final UserRepository userRepository;
 
+/** Инициализирует объект класса TicketServiceImpl необходимыми зависимостями или данными. */
     public TicketServiceImpl(TicketRepository ticketRepository, UserRepository userRepository) {
         this.ticketRepository = ticketRepository;
         this.userRepository = userRepository;
     }
 
+/** Создает новый ресурс и сохраняет результат операции createTicket. */
     @Override
     public Ticket createTicket(String title, String description, CustomerUser customer) {
         if (customer == null || customer.getId() == null) {
@@ -66,6 +68,7 @@ public class TicketServiceImpl implements TicketService {
         return saved;
     }
 
+/** Выполняет поиск или выборку данных в операции findTicketById. */
     @Override
     @Transactional(readOnly = true)
     public Ticket findTicketById(Long id) {
@@ -78,6 +81,7 @@ public class TicketServiceImpl implements TicketService {
         return ticket;
     }
 
+/** Выполняет поиск или выборку данных в операции findTicketsByCustomerEmail. */
     @Override
     @Transactional(readOnly = true)
     public List<Ticket> findTicketsByCustomerEmail(String email) {
@@ -88,6 +92,7 @@ public class TicketServiceImpl implements TicketService {
                 ticketRepository.searchTickets(null, null, null, email.trim()));
     }
 
+/** Выполняет поиск или выборку данных в операции findTicketsByStatus. */
     @Override
     @Transactional(readOnly = true)
     public List<Ticket> findTicketsByStatus(TicketStatus status) {
@@ -97,6 +102,7 @@ public class TicketServiceImpl implements TicketService {
         return filterTicketsForCurrentUser(ticketRepository.findByStatus(status));
     }
 
+/** Выполняет поиск или выборку данных в операции findTicketsByCustomer. */
     @Override
     @Transactional(readOnly = true)
     public List<Ticket> findTicketsByCustomer(Long customerId) {
@@ -106,6 +112,7 @@ public class TicketServiceImpl implements TicketService {
         return filterTicketsForCurrentUser(ticketRepository.findByCustomerId(customerId));
     }
 
+/** Выполняет поиск или выборку данных в операции findTicketsBySpecialist. */
     @Override
     @Transactional(readOnly = true)
     public List<Ticket> findTicketsBySpecialist(Long specialistId) {
@@ -115,6 +122,7 @@ public class TicketServiceImpl implements TicketService {
         return filterTicketsForCurrentUser(ticketRepository.findBySpecialistId(specialistId));
     }
 
+/** Выполняет поиск или выборку данных в операции searchTickets. */
     @Override
     @Transactional(readOnly = true)
     public List<Ticket> searchTickets(TicketStatus status, Long customerId, Long specialistId, String customerEmail) {
@@ -137,12 +145,14 @@ public class TicketServiceImpl implements TicketService {
                 ticketRepository.searchTickets(status, customerId, specialistId, normalizedEmail));
     }
 
+/** Возвращает значение поля или выполняет поиск данных для операции getAllTickets. */
     @Override
     @Transactional(readOnly = true)
     public List<Ticket> getAllTickets() {
         return filterTicketsForCurrentUser(ticketRepository.findAll());
     }
 
+/** Обновляет существующий ресурс в операции updateTicket. */
     @Override
     public Ticket updateTicket(Long id, UpdateTicketRequest request) {
         Ticket ticket = ticketRepository.findByIdForUpdate(id)
@@ -159,6 +169,7 @@ public class TicketServiceImpl implements TicketService {
         return saved;
     }
 
+/** Назначает исполнителя заявке и обновляет доменное состояние заявки. */
     @Override
     public boolean assignTicketToSpecialist(Long ticketId, SpecialistUser specialist) {
         if (ticketId == null || specialist == null || specialist.getId() == null) {
@@ -189,6 +200,7 @@ public class TicketServiceImpl implements TicketService {
         return true;
     }
 
+/** Завершает обработку заявки и переводит ее в состояние COMPLETED. */
     @Override
     public boolean completeTicket(Long ticketId, double rating) {
         if (!Double.isFinite(rating) || rating < 0.0 || rating > 5.0) {
@@ -218,6 +230,7 @@ public class TicketServiceImpl implements TicketService {
         return true;
     }
 
+/** Проверяет необходимое условие и возвращает логический результат операции cancelTicket. */
     @Override
     public boolean cancelTicket(Long ticketId) {
         Ticket ticket = ticketRepository.findByIdForUpdate(ticketId)
@@ -243,6 +256,7 @@ public class TicketServiceImpl implements TicketService {
         return true;
     }
 
+/** Добавляет связанный объект в операции addMessageToTicket. */
     @Override
     public boolean addMessageToTicket(Long ticketId, User sender, String text) {
         if (sender == null || sender.getId() == null || text == null || text.isBlank()) {
@@ -277,6 +291,7 @@ public class TicketServiceImpl implements TicketService {
         return true;
     }
 
+/** Удаляет ресурс или связь в операции deleteTicket. */
     @Override
     public boolean deleteTicket(Long id) {
         Ticket ticket = ticketRepository.findByIdForUpdate(id)
@@ -310,11 +325,13 @@ public class TicketServiceImpl implements TicketService {
         return true;
     }
 
+/** Выполняет функциональность операции pollNextTicket. */
     @Override
     public Ticket pollNextTicket(long timeout, TimeUnit unit) throws InterruptedException {
         return pollNextTicket(timeout, unit, Set.of());
     }
 
+/** Выполняет функциональность операции pollNextTicket. */
     @Override
     public Ticket pollNextTicket(long timeout, TimeUnit unit, Set<Long> excludedTicketIds)
             throws InterruptedException {
@@ -336,11 +353,13 @@ public class TicketServiceImpl implements TicketService {
         } while (true);
     }
 
+/** Выполняет функциональность операции returnToQueue. */
     @Override
     public void returnToQueue(Ticket ticket) {
         // До успешного назначения заявка остаётся в PENDING и не требует возврата.
     }
 
+/** Проверяет необходимое условие и возвращает логический результат операции hasPendingTickets. */
     @Override
     @Transactional(readOnly = true)
     public boolean hasPendingTickets() {

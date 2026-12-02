@@ -44,6 +44,7 @@ public class TicketQueueProcessor {
         this.executor = Executors.newFixedThreadPool(workerCount, new WorkerFactory());
     }
 
+/** Выполняет функциональность операции start. */
     public void start() {
         running = true;
         log.info("[Processor] Запуск обработчика, потоков: {}", workerCount);
@@ -53,6 +54,7 @@ public class TicketQueueProcessor {
         }
     }
 
+/** Выполняет функциональность операции stop. */
     public void stop(int timeoutSeconds) {
         running = false;
         log.info("[Processor] Остановка.");
@@ -71,6 +73,7 @@ public class TicketQueueProcessor {
         log.info("[Processor] Обработано заявок: {}", processedCount.get());
     }
 
+/** Проверяет необходимое условие и возвращает логический результат операции isQueueEmpty. */
     public boolean isQueueEmpty() {
         return !ticketService.hasPendingTickets();
     }
@@ -79,6 +82,7 @@ public class TicketQueueProcessor {
 
         private final AtomicInteger counter = new AtomicInteger(1);
 
+/** Выполняет функциональность операции newThread. */
         @Override
         public Thread newThread(Runnable r) {
             Thread thread = new Thread(r);
@@ -89,6 +93,7 @@ public class TicketQueueProcessor {
 
     private class TicketWorker implements Runnable {
 
+/** Выполняет функциональность операции run. */
         @Override
         public void run() {
             String name = Thread.currentThread().getName();

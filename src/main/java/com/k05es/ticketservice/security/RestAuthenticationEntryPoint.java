@@ -23,8 +23,8 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
                 request,
                 response,
                 HttpStatus.UNAUTHORIZED,
-                "Требуется аутентификация: передайте валидный JWT-токен или учётные данные Basic Auth.",
-                "Выполните вход через POST /api/auth/login и передайте токен в заголовке Authorization: Bearer <token>."
+                "Требуется HTTP Basic-аутентификация.",
+                "Выполните вход через POST /api/auth/login, затем передайте логин и пароль в заголовке Authorization: Basic <credentials>."
         );
     }
 }

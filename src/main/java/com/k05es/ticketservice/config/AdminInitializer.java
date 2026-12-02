@@ -38,6 +38,7 @@ public class AdminInitializer implements CommandLineRunner {
         this.password = password;
     }
 
+/** Выполняет функциональность операции run. */
     @Override
     public void run(String... args) {
         if (userRepository.existsByUsernameIgnoreCase(username)) {

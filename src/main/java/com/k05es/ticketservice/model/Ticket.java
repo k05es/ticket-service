@@ -34,6 +34,7 @@ import java.util.List;
         @Index(name = "idx_tickets_customer", columnList = "customer_id"),
         @Index(name = "idx_tickets_specialist", columnList = "specialist_id")
 })
+/** Реализует компонент предметной области или программной конфигурации class. */
 public class Ticket {
 
     private static final int MAX_TITLE_LENGTH = 50;
@@ -95,12 +96,14 @@ public class Ticket {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getTitle() { return title; }
+/** Устанавливает значение свойства в операции setTitle. */
     public void setTitle(String title) {
         if (title == null || title.isBlank()) throw new InvalidDomainValueException("Заголовок обязателен");
         if (title.length() > MAX_TITLE_LENGTH) throw new InvalidDomainValueException("Заголовок не может быть длиннее " + MAX_TITLE_LENGTH + " символов");
         this.title = title;
     }
     public String getDescription() { return description; }
+/** Устанавливает значение свойства в операции setDescription. */
     public void setDescription(String description) {
         if (description == null || description.isBlank()) throw new InvalidDomainValueException("Описание обязательно");
         if (description.length() > MAX_DESCRIPTION_LENGTH) throw new InvalidDomainValueException("Описание не может быть длиннее " + MAX_DESCRIPTION_LENGTH + " символов");
@@ -113,6 +116,7 @@ public class Ticket {
     public SpecialistUser getSpecialist() { return specialist; }
     public void setSpecialist(SpecialistUser specialist) { this.specialist = specialist; }
     public List<Message> getMessages() { return messages; }
+/** Устанавливает значение свойства в операции setMessages. */
     public void setMessages(List<Message> messages) {
         this.messages = messages != null ? messages : new ArrayList<>();
         for (Message message : this.messages) message.setTicket(this);
@@ -123,6 +127,7 @@ public class Ticket {
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 
+/** Назначает исполнителя заявке и обновляет доменное состояние заявки. */
     public void assignToSpecialist(SpecialistUser specialist) {
         if (this.status != TicketStatus.PENDING) throw new IllegalStateException("Взять в работу можно только заявку в статусе PENDING");
         if (specialist == null || !specialist.canTakeMoreTickets()) throw new IllegalArgumentException("Специалист недоступен");
@@ -131,18 +136,21 @@ public class Ticket {
         this.updatedAt = LocalDateTime.now();
     }
 
+/** Завершает обработку заявки и переводит ее в состояние COMPLETED. */
     public void complete() {
         if (this.status != TicketStatus.IN_PROGRESS) throw new IllegalStateException("Завершить можно только заявку в статусе IN_PROGRESS");
         this.status = TicketStatus.COMPLETED;
         this.updatedAt = LocalDateTime.now();
     }
 
+/** Проверяет необходимое условие и возвращает логический результат операции cancel. */
     public void cancel() {
         if (isClosed()) throw new IllegalStateException("Нельзя отменить закрытую заявку");
         this.status = TicketStatus.CANCELLED;
         this.updatedAt = LocalDateTime.now();
     }
 
+/** Добавляет связанный объект в операции addMessage. */
     public void addMessage(User sender, String text) {
         if (isClosed()) throw new IllegalStateException("Нельзя писать в закрытую заявку");
         if (sender == null || text == null || text.isBlank()) throw new IllegalArgumentException("Отправитель и текст сообщения обязательны");
@@ -156,6 +164,7 @@ public class Ticket {
     public boolean isPending() { return status == TicketStatus.PENDING; }
     public boolean isInProgress() { return status == TicketStatus.IN_PROGRESS; }
 
+/** Формирует строковое представление объекта для журналирования и отладки. */
     @Override
     public String toString() {
         return "Ticket{" + "id=" + id + ", title='" + title + "'" +

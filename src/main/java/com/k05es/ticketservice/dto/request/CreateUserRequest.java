@@ -5,6 +5,7 @@ import com.k05es.ticketservice.model.Department;
 import com.k05es.ticketservice.model.Permission;
 import com.k05es.ticketservice.model.UserRole;
 import com.k05es.ticketservice.model.UserStatus;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
@@ -24,17 +25,22 @@ public class CreateUserRequest {
 
     @NotBlank
     @Size(max = 50)
+    @Schema(description = "Уникальный логин", example = "ivan")
     private String username;
     @NotBlank
     @Email
     @Size(max = 120)
+    @Schema(description = "Уникальный email", example = "ivan@example.com")
     private String email;
     @NotBlank
     @Size(min = 4, max = 255)
+    @Schema(description = "Пароль пользователя до хэширования", example = "Secret123!")
     private String passHash;
     @NotNull
+    @Schema(description = "Роль пользователя", example = "CUSTOMER")
     private UserRole role;
     @NotNull
+    @Schema(description = "Статус учётной записи", example = "ACTIVE")
     private UserStatus status;
     @Size(max = 80)
     private String lastName;
@@ -54,6 +60,7 @@ public class CreateUserRequest {
     private Set<Long> responsibleForSpecialists;
     private boolean available = true;
 
+/** Проверяет необходимое условие и возвращает логический результат операции isRoleSpecificDataValid. */
     @AssertTrue(message = "Для CUSTOMER обязателен телефон; для SPECIALIST и ADMIN обязателен отдел")
     public boolean isRoleSpecificDataValid() {
         if (role == UserRole.CUSTOMER) return phone != null && !phone.isBlank();

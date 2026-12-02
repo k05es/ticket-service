@@ -24,6 +24,7 @@ import jakarta.persistence.UniqueConstraint;
         @UniqueConstraint(name = "uk_users_username", columnNames = "username"),
         @UniqueConstraint(name = "uk_users_email", columnNames = "email")
 })
+/** Реализует компонент предметной области или программной конфигурации class. */
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
 public abstract class User {
@@ -129,6 +130,7 @@ public abstract class User {
     public void activate() { this.status = UserStatus.ACTIVE; }
 
     // Равенство сущностей определяется постоянным идентификатором.
+/** Сравнивает объект с указанным значением по его идентификатору или содержимому. */
     @Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -136,11 +138,13 @@ public abstract class User {
         return id != null && id.equals(otherUser.id);
     }
 
+/** Проверяет необходимое условие и возвращает логический результат операции hashCode. */
     @Override
     public int hashCode() {
         return User.class.hashCode();
     }
 
+/** Формирует строковое представление объекта для журналирования и отладки. */
     @Override
     public String toString() {
         return "User{" + "id=" + id + ", username='" + username + "'" +

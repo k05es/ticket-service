@@ -49,6 +49,7 @@ public class CustomerUser extends User {
     }
 
     public String getPhone() { return phone; }
+/** Устанавливает значение свойства в операции setPhone. */
     public void setPhone(String phone) {
         if (phone == null || phone.isBlank()) throw new InvalidDomainValueException("Телефон обязателен");
         if (!PHONE_PATTERN.matcher(phone).matches()) {
@@ -67,6 +68,7 @@ public class CustomerUser extends User {
     public boolean isCompanyCustomer() { return companyName != null && !companyName.isBlank(); }
     public void incrementCreatedTicketCount() { this.createdTicketCount++; }
 
+/** Возвращает значение поля или выполняет поиск данных для операции getDisplayName. */
     @Override
     public String getDisplayName() {
         String fullName = getFullName();

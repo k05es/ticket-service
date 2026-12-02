@@ -3,22 +3,17 @@ package com.k05es.ticketservice.dto.response;
 import com.k05es.ticketservice.model.User;
 import com.k05es.ticketservice.model.UserRole;
 
-/** Ответ при успешной аутентификации или регистрации с JWT-токеном. */
+/** Данные пользователя после успешной регистрации или проверки логина и пароля. */
 public record AuthResponse(
-        String token,
-        String tokenType,
-        long expiresInSeconds,
         Long id,
         String username,
         String email,
         UserRole role,
         String displayName
 ) {
-    public static AuthResponse of(User user, String token, long expiresInSeconds) {
+/** Выполняет функциональность операции of. */
+    public static AuthResponse of(User user) {
         return new AuthResponse(
-                token,
-                "Bearer",
-                expiresInSeconds,
                 user.getId(),
                 user.getUsername(),
                 user.getEmail(),
